@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stress Analysis | StressDetect AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="detect-page">
+
+  <!-- ── FLASHING RED BANNER (Modification 2) ──────────────────────────── -->
+  <div id="stress-banner" class="stress-banner hidden">
+    <div class="banner-inner">
+      <span class="banner-icon">⚠️</span>
+      <span class="banner-text">
+        HIGH STRESS DETECTED! — Take a deep breath and relax immediately.
+      </span>
+      <span class="banner-icon">⚠️</span>
+    </div>
+    <button class="banner-close" id="btn-banner-close">✕</button>
+  </div>
+
+  <!-- ── Navigation ────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="/" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;">
+        <span class="brand-icon">🧠</span>
+        <span class="brand-text">StressDetect AI</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/detect" class="active">Analyze</a>
+    </div>
+  </nav>
+
+  <!-- ── Main Detection Interface ──────────────────────────────────────── -->
+  <main class="detect-main">
+
+    <!-- Left: Webcam Panel -->
+    <section class="webcam-panel">
+      <h2 class="panel-title">Real-Time Emotion &amp; Stress Detection</h2>
+      <p class="panel-sub">Position your face clearly in the frame, then click <strong>Capture &amp; Analyze</strong>.</p>
+
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <div id="cam-placeholder" class="cam-placeholder">
+          <span>📷</span>
+          <p>Camera is initializing...</p>
+        </div>
+      </div>
+
+      <div class="webcam-controls">
+        <button id="btn-capture" class="btn btn-primary" disabled>
+          📸 Capture &amp; Analyze
+        </button>
+        <button id="btn-retake" class="btn btn-outline" style="display:none;">
+          🔄 Retake Image
+        </button>
+      </div>
+
+      <div id="status-msg" class="status-msg"></div>
+    </section>
+
+    <!-- Right: Results Panel -->
+    <section class="results-panel" id="results-panel">
+      <div id="results-placeholder" class="results-placeholder">
+        <div class="placeholder-icon">🔬</div>
+        <h3>Awaiting Analysis</h3>
+        <p>Capture your face to see emotion and stress results here.</p>
+      </div>
+
+      <div id="results-content" style="display:none;">
+
+        <!-- MODIFICATION 1: Only ONE dominant emotion shown -->
+        <div class="result-emotion-block">
+          <div id="emotion-emoji" class="emotion-emoji">😐</div>
+          <div>
+            <div class="result-label">Detected Emotion</div>
+            <div id="result-emotion" class="result-value">—</div>
+            <div id="result-confidence" class="result-confidence">0%</div>
+          </div>
+        </div>
+
+        <div class="stress-meter-block">
+          <div class="result-label">Stress Level</div>
+          <div id="stress-badge" class="stress-badge">—</div>
+          <div class="stress-bar-wrap">
+            <div id="stress-bar" class="stress-bar" style="width:0%"></div>
+          </div>
+          <div id="stress-pct-label" class="stress-pct-label">0%</div>
+        </div>
+
+        <div class="suggestion-block">
+          <div class="suggestion-icon">💡</div>
+          <div style="flex:1">
+            <div class="result-label">Suggestion</div>
+            <div id="result-suggestion" class="suggestion-text">—</div>
+
+            <!-- MODIFICATION 3: YouTube video links -->
+            <div class="video-links-label">📹 Watch Helpful Videos:</div>
+            <div id="video-links-container" class="video-links-container"></div>
+          </div>
+        </div>
+
+        <div class="captured-img-block">
+          <div class="result-label">Captured &amp; Analyzed</div>
+          <img id="annotated-img" class="annotated-img" src="" alt="Analyzed face" />
+        </div>
+
+        <!-- Probability chart hidden (Modification 1) -->
+        <div class="probs-block" style="display:none;">
+          <div id="probs-chart" class="probs-chart"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/detect.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stress Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-text">StressDetect AI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#how-it-works">How It Works</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ───────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">Real-Time · Non-Intrusive · AI-Powered</div>
+      <h1 class="hero-title">
+        Detect Stress from<br/>
+        <span class="highlight">Facial Expressions</span>
+      </h1>
+      <p class="hero-desc">
+        Our deep learning system (CNN + DNN) analyzes your facial expressions
+        in real time to determine your stress level — instantly and privately,
+        using just your webcam.
+      </p>
+      <div class="hero-actions">
+        <a href="/detect" class="btn btn-primary">
+          <span>▶</span> Start Analysis
+        </a>
+        <a href="#how-it-works" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>3</span><small>Stress Levels</small></div>
+        <div class="stat"><span>7</span><small>Emotions Detected</small></div>
+        <div class="stat"><span>CNN+DNN</span><small>Deep Learning</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="face-card">
+        <div class="face-scan-ring"></div>
+        <div class="face-icon">😐</div>
+        <div class="scan-line"></div>
+        <div class="result-chip">Analyzing...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About Section ──────────────────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <h2 class="section-title">About the System</h2>
+      <p class="section-sub">
+        A real-time, non-intrusive stress detection system developed as a
+        final year project using deep learning and computer vision.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📷</div>
+          <h3>Webcam Capture</h3>
+          <p>Captures your facial image through the webcam without storing any data.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Face Detection</h3>
+          <p>OpenCV Haar Cascades detect and crop the face region precisely.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3>CNN + DNN</h3>
+          <p>CNN extracts facial features; DNN classifies emotions via Softmax.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Stress Level</h3>
+          <p>Maps emotion to Low / Medium / High stress with actionable suggestions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ───────────────────────────────────────────── -->
+  <section class="steps-section" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Capture</h4>
+          <p>System activates webcam and captures your face</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Preprocess</h4>
+          <p>Face is resized to 48×48, converted to grayscale, normalized</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>CNN Predict</h4>
+          <p>CNN extracts features, DNN classifies emotion via Softmax</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Stress Result</h4>
+          <p>Stress level + personalized suggestion displayed instantly</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Team ───────────────────────────────────────────────────── -->
+  <section class="team-section">
+    <div class="container">
+      <h2 class="section-title">Project Team</h2>
+      <div class="team-grid">
+        <div class="team-card"><div class="avatar">GH</div><h4>G Hari Priya</h4><small>22X41A4220</small></div>
+        <div class="team-card"><div class="avatar">NA</div><h4>N Aasritha Devi</h4><small>22X41A4236</small></div>
+        <div class="team-card"><div class="avatar">SA</div><h4>Shaik Asma</h4><small>22X41A4251</small></div>
+        <div class="team-card"><div class="avatar">SZ</div><h4>Shaik Zayan</h4><small>22X41A4248</small></div>
+      </div>
+      <p class="guide-name">Guide: <strong>Dr D Anusha</strong></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Stress Detection System · CNN + DNN · FER2013 Dataset</p>
+  </footer>
+
+</body>
+</html>
